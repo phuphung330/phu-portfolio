@@ -1,0 +1,10 @@
+node_modules/
+qa/
+.playwright-cli/
+*.log
+*.zip
+.openai/local/
+
+research/
+*.tar.gz
+*.tgz

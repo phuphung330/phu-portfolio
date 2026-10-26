@@ -1,0 +1,19 @@
+Third-party browser libraries
+
+ascii-reveal
+Source: https://github.com/quanhoangindex/ascii-reveal
+Reference revision: f602e204232d2d31de2b67c66a166bcdbde51602
+Vendored file: ascii-reveal.js (core distribution)
+License: MIT; see ascii-reveal-LICENSE.txt.
+
+Three.js 0.186.1
+Source: https://github.com/mrdoob/three.js
+Vendored files: three.module.js, three.core.js
+License: MIT; see three-LICENSE.txt.
+
+GSAP 3.15.0 and ScrollTrigger
+Source: https://gsap.com
+Vendored files: gsap.min.js, ScrollTrigger.min.js
+Copyright 2026 GreenSock. All rights reserved.
+License: Standard no-charge license, https://gsap.com/standard-license.
+Original license headers are preserved in both files.
