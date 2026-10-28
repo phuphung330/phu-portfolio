@@ -15,4 +15,6 @@ Mô tả chức năng được đối chiếu README/source tương ứng. Chỉ
 
 Danh tính, 6+ năm kinh nghiệm, ngôn ngữ nội dung và Facebook do người dùng xác nhận. GitHub `phuphung330` được đối chiếu remote của các repository local.
 
-Mascot 3D, mắt, vòng quỹ đạo và các vật thể phụ được tạo bằng hình học trong `scene.js`. Không dùng model hoặc tài nguyên thiết kế riêng của Clipo. Clipo là tham chiếu cho cách phối chuyển động, bố cục và cảm giác tương tác. Thư viện ascii-reveal được dùng trực tiếp và giữ license MIT.
+Hero V3 không dùng ảnh app thả trôi hoặc mascot ngôi sao. Dấu hội thoại và ký hiệu `</>` được tạo bằng hình học trong `scene.js`, chuyển đổi theo cuộn để thể hiện giáo viên tiếng Anh × web developer. Canvas dự phòng trong `orbit.js` giữ cùng ý nghĩa bằng ký tự ASCII. Ảnh thật của sáu dự án vẫn nằm trong gallery và dialog chi tiết.
+
+Typography hero dùng Bricolage Grotesque qua Google Fonts, phối Georgia nghiêng ở từ “click”; nội dung hỗ trợ dùng DM Sans và IBM Plex Mono. Không dùng font hoặc model riêng của Clipo. Clipo là tham chiếu cho cách phối chữ lớn, chuyển động theo chiều cuộn, nhịp chuyển cảnh và tương tác. Thư viện ascii-reveal được dùng trực tiếp và giữ license MIT.

@@ -14,8 +14,11 @@ Mở http://localhost:4173. Kiểm tra source và đường dẫn tài nguyên b
 
 ## Trải nghiệm
 
-- Mascot Three.js tự tạo, phản ứng với con trỏ và thao tác kéo; nút 3D ⇄ ASCII chuyển cảnh 3D thành các ký tự bằng shader.
-- Hero chuyển cảnh theo cuộn; tiêu đề, đoạn giới thiệu, ảnh dự án và phần liên hệ dùng thư viện ascii-reveal.
+- Hero V3 kể câu chuyện qua ba nhịp: **I TEACH ENGLISH → I BUILD THE WEB → MAKE IT CLICK**. Chữ lớn dùng Bricolage Grotesque, phối serif nghiêng ở từ “click”; phần mô tả và chỉ báo chương đổi theo cảnh.
+- Dấu hội thoại 3D tự tạo chuyển thành `</>` theo cuộn, nối việc dạy ngôn ngữ với viết code. Có tương tác kéo và nút 3D ⇄ ASCII chuyển chính cảnh 3D thành các ký tự bằng shader. Hero không còn ngôi sao hay ảnh app thả trôi.
+- Cuộn ngược đưa hero trở lại các cảnh trước; chữ phản hồi theo tốc độ cuộn, ticker đổi chiều, menu ẩn khi cuộn xuống và hiện khi cuộn lên. Tiêu đề các section có thể giải mã ASCII lại khi quay về từ phía dưới.
+- Chữ đổi cảnh có độ nảy, nét kẻ section chạy theo cuộn, câu giới thiệu sáng dần theo tiến độ đọc và nút phản hồi con trỏ.
+- Tiêu đề, đoạn giới thiệu, ảnh dự án và phần liên hệ dùng thư viện ascii-reveal.
 - Gallery desktop giữ khung và di chuyển ngang theo cuộn. Mobile vuốt ngang; cả hai có nút, tab dự án và bộ lọc.
 - Ảnh dự án hiển thị toàn bộ bằng `object-fit: contain`. Dialog có chế độ 1:1 và liên kết ảnh gốc.
 - Thẻ chuyên môn bật vào khung, dòng chữ chuyển động, mắt theo con trỏ và thẻ liên hệ lật theo chiều sâu.
@@ -28,15 +31,16 @@ Mở http://localhost:4173. Kiểm tra source và đường dẫn tài nguyên b
 | `dist/index.html` | Giới thiệu, chuyên môn, liên hệ, metadata |
 | `dist/app.js` | Sáu dự án, bộ lọc, dialog, ASCII reveal, cài đặt chuyển động |
 | `dist/styles.css`, `dist/motion.css` | Bố cục, responsive, gallery và hình thức |
+| `dist/hero.css` | Typography, ba cảnh hero, menu theo chiều cuộn và bố cục hero responsive |
 | `dist/scene.js` | Cảnh Three.js, vật liệu và bộ chuyển ASCII |
 | `dist/gallery.js` | Gallery desktop/mobile và điều hướng |
 | `dist/motion.js` | Các chuyển động theo cuộn và con trỏ |
-| `dist/orbit.js` | Canvas ASCII dự phòng |
+| `dist/orbit.js` | Canvas ASCII dự phòng với dấu hội thoại và ký hiệu code |
 | `dist/assets/projects` | Ảnh thực tế của sáu sản phẩm |
 
 Facebook: https://www.facebook.com/inf.medias. GitHub: https://github.com/phuphung330.
 
-Xem [nguồn ảnh](docs/assets.md), [ghi nhận kiểm tra](docs/verification.md), [thiết kế chuyển động V2](docs/superpowers/specs/2026-10-26-motion-v2.md) và [thư viện bên thứ ba](dist/vendor/THIRD-PARTY.txt).
+Xem [nguồn ảnh](docs/assets.md), [ghi nhận kiểm tra](docs/verification.md), [thiết kế hero và chuyển động V3](docs/hero-v3.md) và [thư viện bên thứ ba](dist/vendor/THIRD-PARTY.txt).
 
 ## Hosting
 

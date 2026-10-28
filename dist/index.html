@@ -14,8 +14,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900;1000&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./motion.css">
+  <link rel="stylesheet" href="./hero.css">
   <script type="module" src="./app.js"></script>
 </head>
 <body>
@@ -32,33 +34,40 @@
 
   <main>
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-meta mono"><span><i class="status-dot"></i> HELLO, I'M PHÚ</span><span>ENGLISH TEACHER × WEB DEVELOPER</span></div>
+      <div class="hero-meta mono"><span><i class="status-dot"></i> PHÚ / TEACHER & DEVELOPER</span><span>HAI CÁCH LÀM. MỘT TINH THẦN.</span></div>
       <div class="hero-stage">
-        <h1 id="hero-title"><span>TEACH.</span><span>BUILD<span class="title-period">.</span></span><span class="repeat-line">REPEAT<span class="hero-arrow" aria-hidden="true">↗</span></span></h1>
-        <div class="hero-art">
-          <div class="orbit-label mono" aria-hidden="true">A CURIOUS LITTLE MIND <span>✳</span></div>
-          <canvas id="three-scene" aria-label="Mô hình 3D tinh thần tò mò, kéo chuột để xoay"></canvas>
-          <canvas id="ascii-orbit" width="520" height="460" hidden aria-hidden="true"></canvas>
-          <span class="orbit-coordinates mono" aria-hidden="true">DRAG TO PLAY ↔</span>
-          <button class="scene-mode mono" type="button" id="scene-mode" aria-pressed="false">3D <span>⇄</span> ASCII</button>
+        <h1 id="hero-title" class="sr-only">Phú — English teacher & web developer. I teach English. I build the web.</h1>
+        <div class="hero-ink" aria-hidden="true">
+          <div class="hero-panel panel-teach">
+            <div class="hero-line"><span class="hero-word">I TEACH</span></div>
+            <div class="hero-line"><span class="hero-word">ENGLISH<span class="ink-period">.</span></span></div>
+          </div>
+          <div class="hero-panel panel-build">
+            <div class="hero-line"><span class="hero-word">I BUILD</span></div>
+            <div class="hero-line"><span class="hero-word">THE WEB<span class="ink-period">.</span></span></div>
+          </div>
+          <div class="hero-panel panel-connect">
+            <div class="hero-line"><span class="hero-word">MAKE IT</span></div>
+            <div class="hero-line"><span class="hero-word hero-cursive">click<span class="ink-period">.</span><span class="click-arrow">↗</span></span></div>
+          </div>
         </div>
-        <div class="hero-second" aria-hidden="true"><span>GOOD IDEAS</span><span>DESERVE TO</span><span class="serif-word">come alive.</span><p>Một chút tò mò.<br>Một chút code.<br>Rất nhiều tâm huyết.</p></div>
-        <a class="floating-shot shot-englab" href="#work" aria-label="Khám phá dự án EngLab">
-          <span class="mini-window mono"><span>● ● ●</span> ENGLAB.APP <span>↗</span></span>
-          <img src="./assets/projects/englab.png" alt="Giao diện EngLab với linh vật Quẹo" width="1280" height="720">
-        </a>
-        <a class="floating-shot shot-speak" href="#work" aria-label="Khám phá dự án SpeakLoop">
-          <img src="./assets/projects/speakloop.png" alt="Giao diện luyện nói SpeakLoop" width="1280" height="900">
-          <span class="mini-window mono">SPEAK. TRY. GROW. <span>↗</span></span>
-        </a>
-        <div class="experience-sticker"><strong>6+</strong><span>NĂM GIẢNG DẠY<br>& VẪN TÒ MÒ</span><i class="handle tl"></i><i class="handle tr"></i><i class="handle bl"></i><i class="handle br"></i></div>
+        <div class="hero-art">
+          <canvas id="three-scene" aria-label="Dấu hội thoại 3D chuyển thành ký hiệu code theo cuộn, có thể kéo để xoay"></canvas>
+          <canvas id="ascii-orbit" width="520" height="460" hidden aria-hidden="true"></canvas>
+          <span class="glyph-note mono" aria-hidden="true"><span>CONVERSATION</span><span>↔ CODE</span></span>
+        </div>
+        <div class="hero-margin mono"><span>WORDS → WORLDS</span><span class="hero-scroll-sign">↓</span></div>
       </div>
       <div class="hero-bottom">
-        <p>Mình dạy tiếng Anh.<br>Mình viết code.<br><span>Và kết nối hai điều đó.</span></p>
-        <a class="round-link" href="#work"><span>Khám phá<br>những gì mình làm</span><b aria-hidden="true">↓</b></a>
-        <button class="replay-button mono" id="replay" type="button" data-js-only><span>↻</span> REPLAY THE MAGIC</button>
+        <div class="hero-copy-stack">
+          <p class="hero-caption caption-teach"><strong>6+ năm giúp người học tìm thấy tiếng nói.</strong><br>IELTS, phát âm & giao tiếp — từ lớp học đến online.</p>
+          <p class="hero-caption caption-build"><strong>Từ vấn đề trong lớp học, đến lời giải bằng code.</strong><br>Mình xây những công cụ khiến việc học dễ tiếp cận hơn.</p>
+          <p class="hero-caption caption-connect"><strong>Một bài học hay. Một sản phẩm hữu ích.</strong><br>Đều bắt đầu từ việc hiểu người sẽ dùng nó.</p>
+        </div>
+        <a class="round-link" href="#work"><span>Xem 6 dự án<br>mình đã làm</span><b aria-hidden="true">↗</b></a>
+        <div class="hero-tools"><button class="scene-mode mono" type="button" id="scene-mode" aria-pressed="false">3D <span>⇄</span> ASCII</button><button class="replay-button mono" id="replay" type="button" data-js-only><span>↻</span> REPLAY</button></div>
       </div>
-      <span class="hero-index mono">PORTFOLIO — V.01</span>
+      <div class="hero-chapters mono" aria-hidden="true"><span class="chapter is-active">01 — THE TEACHER</span><span class="chapter">02 — THE DEVELOPER</span><span class="chapter">03 — THE CONNECTION</span><span class="chapter-hint">SCROLL TO EXPLORE <b>↓</b></span><i class="chapter-progress"></i></div>
     </section>
 
     <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>ENGLISH WITH PURPOSE</span><b>✳</b><span>CODE WITH CURIOSITY</span><b>✳</b><span>MADE BY PHÚ</span><b>✳</b><span>ENGLISH WITH PURPOSE</span><b>✳</b><span>CODE WITH CURIOSITY</span><b>✳</b><span>MADE BY PHÚ</span><b>✳</b></div></div>

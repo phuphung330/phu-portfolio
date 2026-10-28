@@ -71,9 +71,10 @@ async function reveal(element, origin = 'center', preset = 'decode') {
 }
 
 // Wait for the actual fonts, then animate text without remeasuring during a font swap.
-document.fonts.ready.then(() => reveal(document.querySelector('#hero-title'), 'top-left'));
+document.fonts.ready.then(() => reveal(document.querySelector('.panel-teach .hero-line:last-child .hero-word'), 'top-left'));
 replayButton.addEventListener('click', () => {
-  reveal(document.querySelector('#hero-title'), 'top-left', 'terminal');
+  const panel=['.panel-teach','.panel-build','.panel-connect'][Number(hero.dataset.beat||0)];
+  reveal(document.querySelector(`${panel} .hero-line:last-child .hero-word`), 'top-left', 'terminal');
   scene.setAscii?.(1);
   const mode = document.querySelector('#scene-mode');mode.setAttribute('aria-pressed','true');
 });

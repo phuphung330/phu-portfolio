@@ -1,4 +1,15 @@
-# Kiểm tra — 2026-10-26
+# Kiểm tra V3 — 2026-10-29
+
+Đã chạy lại `npm run check` và hai lượt browser QA trên source V3:
+
+- `qa/verify-portfolio.js`: **33/33** kiểm tra gallery, bộ lọc, dialog, ảnh gốc, bàn phím, liên hệ và tùy chọn chuyển động.
+- `qa/verify-hero-v3.js`: **32/32** kiểm tra ba cảnh hero, trạng thái và vị trí chữ khi cuộn xuống/cuộn ngược, menu theo chiều cuộn, bàn phím, tắt hiệu ứng và bố cục ở 390/768/1440px.
+
+Tổng cộng **65 assertion qua**, không có lỗi JavaScript runtime trong hai lượt. Ảnh hero mới ở `qa/v3-final-*.png`. Các capture xác nhận không còn ảnh app thả trôi, dấu hội thoại chuyển thành code, và chữ nằm trong khung. Một lỗi menu còn nằm ngoài màn hình sau khi tắt motion đã được sửa bằng dọn tween và khôi phục transform; regression check đã qua.
+
+Chuyển cảnh hero được kiểm tra cả hai hướng ở cùng vị trí cuộn; transform chữ trở về đúng trạng thái tương ứng. Gallery mobile vẫn dùng vuốt native; hero dùng timeline cuộn ngắn riêng và bỏ pin khi giảm chuyển động. Chưa kiểm tra trên Safari/iOS vật lý. Cảnh báo precision shader của GPU Windows vẫn có thể xuất hiện, nhưng render được và không có lỗi runtime.
+
+## Lượt kiểm tra trước — 2026-10-26
 
 Đã chạy kiểm tra tương tác trên Chromium bằng Playwright CLI với viewport desktop 1440×1000 và mobile 390×844. Script local `qa/verify-portfolio.js` có 33 assertion đã qua; ảnh bằng chứng ở `qa/final-*.png`. Thư mục QA được giữ local, không xuất bản.
 
