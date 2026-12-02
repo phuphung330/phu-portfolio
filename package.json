@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "node scripts/serve.mjs",
     "start": "node scripts/serve.mjs",
-    "check": "node --check dist/app.js && node --check dist/orbit.js && node --check dist/scene.js && node --check dist/gallery.js && node --check dist/motion.js && node --check dist/animation.js && node scripts/check.mjs"
+    "check": "node --check dist/opening-boot.js && node --check dist/portrait-app.js && node --check dist/portrait-ascii.js && node --check dist/reveal.js && node --check dist/scroll-motion.js && node --check dist/site-menu.js && node --check dist/vendor/lenis.js && node --check dist/projects.js && node --check dist/project-dialog.js && node --check dist/gallery.js && node --check dist/theme.js && node scripts/check.mjs"
   },
   "dependencies": {
     "gsap": "3.15.0",

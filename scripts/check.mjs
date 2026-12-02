@@ -1,15 +1,41 @@
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
+
 const root = path.resolve('dist');
 const html = await readFile(path.join(root, 'index.html'), 'utf8');
+
 const references = [...html.matchAll(/(?:src|href)="(\.\/[^"#]+)"/g)].map(match => match[1]);
-for (const reference of references) await stat(path.resolve(root, reference));
-for (const id of ['ielts-lab','englab','p101','meowclass','english-gamfi','speakloop']) {
+for (const reference of references) {
+  await stat(path.resolve(root, reference));
+}
+
+const projectIds = ['ielts-lab', 'englab', 'p101', 'meowclass', 'english-gamfi', 'speakloop'];
+for (const id of projectIds) {
   const file = await stat(path.join(root, 'assets/projects', `${id}.png`));
   if (file.size < 1000) throw new Error(`Invalid project capture: ${id}`);
+  if (!html.includes(`id="project-${id}"`)) {
+    throw new Error(`Missing project article landmark: project-${id}`);
+  }
 }
+
 for (const match of html.matchAll(/href="#([^"]+)"/g)) {
-  if (!html.includes(`id="${match[1]}"`)) throw new Error(`Broken section anchor: ${match[1]}`);
+  if (!html.includes(`id="${match[1]}"`)) {
+    throw new Error(`Broken section anchor: #${match[1]}`);
+  }
 }
-if (!html.includes('https://www.facebook.com/inf.medias') || !html.includes('https://github.com/phuphung330')) throw new Error('Confirmed contact links missing');
-console.log(`Checked ${references.length} local references, six project images, section anchors and contact links.`);
+
+const h1Count = [...html.matchAll(/<h1\b/gi)].length;
+if (h1Count !== 1) {
+  throw new Error(`Expected exactly 1 <h1> landmark, found ${h1Count}`);
+}
+
+if (
+  !html.includes('https://www.facebook.com/inf.medias') ||
+  !html.includes('https://github.com/phuphung330')
+) {
+  throw new Error('Confirmed contact links missing');
+}
+
+console.log(
+  `Checked ${references.length} local references, ${projectIds.length} project images & articles, single H1, section anchors, and contact links.`
+);

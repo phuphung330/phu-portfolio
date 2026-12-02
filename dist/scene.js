@@ -88,10 +88,12 @@ export function createScene(canvas, host) {
   const postScene=new THREE.Scene();postScene.add(new THREE.Mesh(keep(new THREE.PlaneGeometry(2,2)),postMaterial));
   const postCamera=new THREE.Camera();
   let active=true,visible=true,destroyed=false,contextLost=false,raf=0,last=0,scroll=0,ascii=0,asciiGoal=0,manualAscii;
-  let pointerX=0,pointerY=0,drag=0,down=false,lastX=0;
+  let pointerX=0,pointerY=0,drag=0,down=false,lastX=0,easedX=0,easedY=0,easedDrag=0,dirty=true;
   const clamp=value=>Math.min(1,Math.max(0,value));
   const smooth=value=>{const v=clamp(value);return v*v*(3-2*v);};
-  function update() {
+  function update(dt=1/60) {
+    const blend=1-Math.exp(-13*dt);
+    easedX+=(pointerX-easedX)*blend;easedY+=(pointerY-easedY)*blend;easedDrag+=(drag-easedDrag)*blend;
     const morph=smooth((scroll-.12)/.35);
     quotation.visible=morph<.999;
     quotation.rotation.y=morph*Math.PI/2;
@@ -103,8 +105,8 @@ export function createScene(canvas, host) {
     code.position.z=-(1-morph)*.4;
     slash.scale.y=.25+.75*morph;
     // Scroll determines the pose. Reversing scroll retraces it exactly.
-    root.rotation.set(-.08+(active?pointerY*.15:0),-.18+(active?pointerX*.3+drag:0)+smooth((scroll-.65)/.35)*.18,.025);
-    ascii+=(asciiGoal-ascii)*.18;uniforms.uAscii.value=ascii;
+    root.rotation.set(-.08+(active?easedY*.15:0),-.18+(active?easedX*.3+easedDrag:0)+smooth((scroll-.65)/.35)*.18,.025);
+    ascii+=(asciiGoal-ascii)*blend;uniforms.uAscii.value=ascii;
   }
   function render(){if(destroyed||contextLost)return;renderer.setRenderTarget(target);renderer.clear();renderer.render(scene,camera);renderer.setRenderTarget(null);renderer.clear();renderer.render(postScene,postCamera);}
   function resize(){
@@ -114,12 +116,19 @@ export function createScene(canvas, host) {
     camera.left=-halfHeight*aspect;camera.right=halfHeight*aspect;camera.top=halfHeight;camera.bottom=-halfHeight;camera.updateProjectionMatrix();
     const size=new THREE.Vector2();renderer.getDrawingBufferSize(size);target.setSize(size.x,size.y);uniforms.uResolution.value.copy(size);update();render();
   }
-  function tick(now){raf=0;if(destroyed||contextLost||!active||!visible||document.hidden)return;if(now-last>25){last=now;update();render();}raf=requestAnimationFrame(tick);}
-  function sync(){if(raf)cancelAnimationFrame(raf);raf=0;if(active&&visible&&!document.hidden&&!destroyed&&!contextLost)raf=requestAnimationFrame(tick);else if(!destroyed){update();render();}}
-  const pointermove=e=>{if(!active)return;const r=canvas.getBoundingClientRect();pointerX=(e.clientX-r.left)/r.width-.5;pointerY=(e.clientY-r.top)/r.height-.5;if(down){drag=Math.max(-.65,Math.min(.65,drag+(e.clientX-lastX)*.006));lastX=e.clientX;}};
+  function unsettled(){return Math.abs(asciiGoal-ascii)+Math.abs(pointerX-easedX)+Math.abs(pointerY-easedY)+Math.abs(drag-easedDrag)>.0005;}
+  function wake(){dirty=true;if(!raf&&active&&visible&&!document.hidden&&!destroyed&&!contextLost){last=0;raf=requestAnimationFrame(tick);}}
+  function tick(now){
+    raf=0;if(destroyed||contextLost||!active||!visible||document.hidden)return;
+    const dt=last?Math.min((now-last)/1000,.05):1/60;last=now;
+    if(dirty||unsettled()){dirty=false;update(dt);render();}
+    if(unsettled())raf=requestAnimationFrame(tick);
+  }
+  function sync(){if(raf)cancelAnimationFrame(raf);raf=0;if(active&&visible&&!document.hidden)wake();else if(!destroyed&&!contextLost){update();render();}}
+  const pointermove=e=>{if(!active)return;const r=canvas.getBoundingClientRect();pointerX=(e.clientX-r.left)/r.width-.5;pointerY=(e.clientY-r.top)/r.height-.5;if(down){drag=Math.max(-.65,Math.min(.65,drag+(e.clientX-lastX)*.006));lastX=e.clientX;}wake();};
   const pointerdown=e=>{if(active&&e.pointerType==='mouse'){down=true;lastX=e.clientX;canvas.setPointerCapture(e.pointerId);canvas.classList.add('is-dragging');}};
   const pointerup=()=>{down=false;canvas.classList.remove('is-dragging');};
-  const pointerleave=()=>{pointerX=0;pointerY=0;};
+  const pointerleave=()=>{pointerX=0;pointerY=0;wake();};
   canvas.addEventListener('pointermove',pointermove,{passive:true});canvas.addEventListener('pointerdown',pointerdown);
   canvas.addEventListener('pointerup',pointerup);canvas.addEventListener('pointercancel',pointerup);canvas.addEventListener('pointerleave',pointerleave);
   const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();});observer.observe(host);
@@ -129,8 +138,8 @@ export function createScene(canvas, host) {
   resize();update();render();sync();canvas.dataset.renderer='three';canvas.dataset.sculpture='language-to-code';
   return {
     setEnabled(value){active=value;sync();},
-    setProgress(value){scroll=clamp(value);if(manualAscii===undefined)asciiGoal=Math.sin(scroll*Math.PI)*.65;update();if(!active)render();},
-    setAscii(value){manualAscii=value;asciiGoal=value;if(!active){ascii=value;uniforms.uAscii.value=value;render();}},
+    setProgress(value){scroll=clamp(value);if(manualAscii===undefined)asciiGoal=Math.sin(scroll*Math.PI)*.65;if(active)wake();else{update();render();}},
+    setAscii(value){manualAscii=value;asciiGoal=value;if(active)wake();else{ascii=value;uniforms.uAscii.value=value;render();}},
     destroy(){destroyed=true;if(raf)cancelAnimationFrame(raf);observer.disconnect();resizer.disconnect();document.removeEventListener('visibilitychange',sync);canvas.removeEventListener('pointermove',pointermove);canvas.removeEventListener('pointerdown',pointerdown);canvas.removeEventListener('pointerup',pointerup);canvas.removeEventListener('pointercancel',pointerup);canvas.removeEventListener('pointerleave',pointerleave);canvas.removeEventListener('webglcontextlost',lost);resources.forEach(r=>r.dispose?.());renderer.dispose();}
   };
 }

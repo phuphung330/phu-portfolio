@@ -1,0 +1,189 @@
+/* Semantic dark-mode overrides. Project screenshots keep original unfiltered pixels in both themes. */
+html[data-theme="dark"] {
+  --brand-bg: #121329;
+  --brand-ink: #f5f3eb;
+  --surface: #12131a;
+  --surface-raised: #191a24;
+  --surface-card: #1f202d;
+  --text-primary: #f0eef5;
+  --text-muted: #b8bac9;
+  --divider: #3a3c4e;
+  --theme-accent: #b4b0ff;
+  --focus-ring: #efff83;
+  --ascii-accent: #b4b0ff;
+  scrollbar-color: #64677e #12131a;
+}
+
+html[data-theme="dark"] .site-header {
+  background: #121329;
+  border-color: rgba(180, 176, 255, 0.2);
+}
+html[data-theme="dark"] .site-header.header-scrolled {
+  background: rgba(18, 19, 41, 0.94);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+html[data-theme="dark"] .mobile-nav {
+  background: #121329;
+  border-color: rgba(180, 176, 255, 0.2);
+}
+
+html[data-theme="dark"] .hero {
+  background-color: #121329;
+  background-image: radial-gradient(ellipse at 78% 36%, rgba(84, 84, 240, 0.24), transparent 60%);
+}
+html[data-theme="dark"] .hero-art {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(180, 176, 255, 0.24);
+}
+html[data-theme="dark"] .hero-caption,
+html[data-theme="dark"] .chapter-hint,
+html[data-theme="dark"] .hero-skip-inline {
+  color: #cfcde6;
+}
+html[data-theme="dark"] .chapter:not(.is-active) {
+  color: rgba(240, 238, 245, 0.62);
+}
+
+html[data-theme="dark"] .ticker {
+  border-color: #12131a;
+}
+
+html[data-theme="dark"] .filter-btn.is-active {
+  background: var(--yellow);
+  color: #15161f;
+  border-color: var(--yellow);
+}
+html[data-theme="dark"] .filter-btn:hover:not(.is-active) {
+  border-color: var(--theme-accent);
+  background: #27293a;
+}
+
+/* Tinted card frames in dark mode — high contrast label, untouched screenshot pixels inside */
+html[data-theme="dark"] .project-media-bar { color: #f0eef5; }
+html[data-theme="dark"] .card-ascii-btn {
+  background: rgba(18, 19, 26, 0.72);
+  color: #f0eef5;
+  border-color: rgba(240, 238, 245, 0.36);
+}
+html[data-theme="dark"] .card-ascii-btn:hover {
+  background: var(--yellow);
+  color: #15161f;
+  border-color: var(--yellow);
+}
+html[data-theme="dark"] .blue-card { background: #26334a; }
+html[data-theme="dark"] .peach-card { background: #44342c; }
+html[data-theme="dark"] .lilac-card { background: #362e46; }
+html[data-theme="dark"] .butter-card { background: #3e3a28; }
+html[data-theme="dark"] .pink-card { background: #452e3c; }
+html[data-theme="dark"] .mint-card { background: #293e39; }
+
+html[data-theme="dark"] .screen-frame {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: #1b1d28;
+  --ascii-accent: #b4b0ff;
+}
+html[data-theme="dark"] .browser-bar {
+  background: #252736;
+  border-color: #3a3c4e;
+}
+html[data-theme="dark"] .browser-bar span { color: #c4c6d6; }
+html[data-theme="dark"] .browser-bar i { background: #73768a; }
+html[data-theme="dark"] .screen-stage { background: #171822; }
+
+html[data-theme="dark"] .project-detail-link {
+  background: #e2e0ff;
+  color: #151621;
+}
+html[data-theme="dark"] .project-detail-link:hover {
+  background: var(--yellow);
+  color: #151621;
+}
+
+/* Pastel expertise cards maintain readable contrast in dark mode */
+html[data-theme="dark"] .skills-list details {
+  background: #dbb0c6;
+  color: #18181c;
+}
+html[data-theme="dark"] .skills-list details:nth-child(2) {
+  background: #d9ea7d;
+  color: #18181c;
+}
+html[data-theme="dark"] .skills-list details:nth-child(3) {
+  background: #30309e;
+  color: #f5f3eb;
+}
+
+html[data-theme="dark"] .manifesto {
+  background: #232a1d;
+  color: #efff9a;
+  --focus-ring: #efff9a;
+}
+html[data-theme="dark"] .manifesto p { color: #d6dec4; }
+html[data-theme="dark"] .manifesto-eyes > i { background: #f5f3eb; }
+html[data-theme="dark"] .manifesto-eyes b { background: #18181c; }
+
+html[data-theme="dark"] .contact {
+  background: #121329;
+  color: #f5f3eb;
+}
+html[data-theme="dark"] .social-flaps > a {
+  background: rgba(28, 30, 58, 0.72);
+  border-color: rgba(180, 176, 255, 0.36);
+}
+html[data-theme="dark"] .social-flaps i {
+  background: #121329;
+  border-color: #dcd8f7;
+}
+html[data-theme="dark"] .contact-bottom p,
+html[data-theme="dark"] .social-flaps > a > .mono,
+html[data-theme="dark"] .credits {
+  color: #c8c5e3;
+}
+
+html[data-theme="dark"] dialog {
+  background: #191a24;
+  border-color: #46485c;
+}
+html[data-theme="dark"] dialog::backdrop {
+  background: rgba(4, 5, 14, 0.82);
+}
+html[data-theme="dark"] .dialog-image-wrap {
+  background: #232638;
+  --ascii-accent: #b4b0ff;
+}
+html[data-theme="dark"] .dialog-tool-btn.is-active,
+html[data-theme="dark"] .dialog-tool-btn[aria-pressed="true"] {
+  background: var(--yellow);
+  color: #15161f;
+  border-color: var(--yellow);
+}
+html[data-theme="dark"] .dialog-link {
+  background: var(--yellow);
+  color: #15161f;
+}
+
+/* Smooth guarded transitions when user toggles theme */
+html.theme-changing :is(
+  body,
+  .site-header,
+  .hero,
+  .about,
+  .work,
+  .project-card,
+  .project-media,
+  .expertise,
+  .manifesto,
+  .contact,
+  dialog,
+  .dialog-top,
+  .dialog-image-tools,
+  .dialog-image-wrap,
+  .theme-popover
+) {
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-changing * { transition: none !important; }
+}
+.motion-off html.theme-changing * { transition: none !important; }

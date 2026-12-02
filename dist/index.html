@@ -3,158 +3,234 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#2525e8">
-  <meta name="description" content="Phú — giáo viên tiếng Anh với 6+ năm kinh nghiệm và web developer. Khám phá IELTS Lab, EngLab, P101, MeowClass, English Gamfi và SpeakLoop.">
-  <meta property="og:title" content="Phú — Teach. Build. Repeat.">
-  <meta property="og:description" content="English teacher × Web developer. Hai thế giới, một tinh thần luôn tò mò.">
+  <meta name="theme-color" content="#dfe2e2">
+  <meta name="description" content="Phú Phùng — giáo viên tiếng Anh với hơn 6 năm kinh nghiệm và web developer. Xem các sản phẩm web mình xây cho việc dạy và học tiếng Anh.">
+  <meta property="og:title" content="Phú Phùng — English Teacher &amp; Web Developer">
+  <meta property="og:description" content="Dạy IELTS, phát âm và giao tiếp. Xây sản phẩm web từ những gì mình học được trong lớp.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://phu-teach-build.blithebook64.chatgpt.site">
-  <title>Phú — Teach. Build. Repeat.</title>
+  <title>Phú Phùng — English Teacher &amp; Web Developer</title>
+  <script src="./theme.js"></script>
+  <script src="./opening-boot.js"></script>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900;1000&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
-  <link rel="stylesheet" href="./motion.css">
-  <link rel="stylesheet" href="./hero.css">
-  <script type="module" src="./app.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./portrait.css">
+  <script type="module" src="./portrait-app.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#about">Bỏ qua phần mở đầu</a>
+  <div class="opening-curtain" aria-hidden="true">
+    <div class="opening-sheet">
+      <div class="opening-panel"></div>
+      <span class="opening-word">Phú Phùng</span>
+    </div>
+  </div>
+  <a class="skip-link" href="#main-content">Tới nội dung chính</a>
   <header class="site-header">
-    <a class="wordmark" href="#top" aria-label="Phú — về đầu trang">phú<span>®</span></a>
-    <span class="header-intro">A TEACHER.<br>A BUILDER. A HUMAN.</span>
-    <nav aria-label="Điều hướng chính">
-      <a href="#work">Dự án <sup>06</sup></a>
-      <a href="#about">Về mình</a>
-      <a class="header-contact" href="#contact">Say hello <span>↗</span></a>
+    <a class="wordmark" href="#top" aria-label="Phú Phùng, về đầu trang">Phú Phùng<span>.</span></a>
+    <nav class="site-nav" aria-label="Điều hướng chính">
+      <a class="nav-about" href="#about">Về mình</a>
+      <a href="#work">Dự án</a>
+      <a href="#contact">Liên hệ</a>
+      <div class="theme-control">
+        <button class="theme-trigger" id="theme-trigger" type="button" aria-expanded="false" aria-controls="theme-popover" aria-label="Giao diện: Sáng">
+          <span aria-hidden="true">◐</span>
+        </button>
+        <div class="theme-popover" id="theme-popover" hidden>
+          <fieldset>
+            <legend>Giao diện</legend>
+            <label><input type="radio" name="theme-preference" value="system"> Hệ thống</label>
+            <label><input type="radio" name="theme-preference" value="light" checked> Sáng</label>
+            <label><input type="radio" name="theme-preference" value="dark"> Tối</label>
+          </fieldset>
+        </div>
+      </div>
     </nav>
   </header>
+  <button class="menu-trigger" id="menu-trigger" type="button" data-js-only aria-label="Mở menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="site-menu">
+    <span aria-hidden="true">Menu</span><i class="menu-icon" aria-hidden="true"></i>
+  </button>
 
-  <main>
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-meta mono"><span><i class="status-dot"></i> PHÚ / TEACHER & DEVELOPER</span><span>HAI CÁCH LÀM. MỘT TINH THẦN.</span></div>
-      <div class="hero-stage">
-        <h1 id="hero-title" class="sr-only">Phú — English teacher & web developer. I teach English. I build the web.</h1>
-        <div class="hero-ink" aria-hidden="true">
-          <div class="hero-panel panel-teach">
-            <div class="hero-line"><span class="hero-word">I TEACH</span></div>
-            <div class="hero-line"><span class="hero-word">ENGLISH<span class="ink-period">.</span></span></div>
+  <main id="main-content" tabindex="-1">
+    <section class="hero" id="top" tabindex="-1" aria-labelledby="hero-title">
+      <div class="hero-entry">
+        <div class="portrait-stage" id="portrait-stage">
+          <img class="portrait-photo" src="./assets/phu-phung-portrait.webp" width="1145" height="1374" alt="Ảnh chân dung Phú Phùng" fetchpriority="high" decoding="async">
+        </div>
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <span class="hero-rule" aria-hidden="true"></span>
+            <h1 id="hero-title"><span class="visually-hidden">Phú Phùng — </span><span id="hero-teacher">English Teacher</span><br><span class="hero-role-line">&amp; <span id="hero-developer">Web Developer</span>.</span></h1>
+            <div class="hero-actions">
+              <p>Mình dạy tiếng Anh và xây công cụ giúp người học thực hành nhiều hơn.</p>
+              <a class="round-arrow" href="#work" aria-label="Xem các dự án"><span aria-hidden="true">↓</span></a>
+            </div>
           </div>
-          <div class="hero-panel panel-build">
-            <div class="hero-line"><span class="hero-word">I BUILD</span></div>
-            <div class="hero-line"><span class="hero-word">THE WEB<span class="ink-period">.</span></span></div>
-          </div>
-          <div class="hero-panel panel-connect">
-            <div class="hero-line"><span class="hero-word">MAKE IT</span></div>
-            <div class="hero-line"><span class="hero-word hero-cursive">click<span class="ink-period">.</span><span class="click-arrow">↗</span></span></div>
+          <div class="hero-note">
+            <p><strong id="hero-experience">6+ năm</strong><br>giảng dạy tiếng Anh</p>
+            <a class="text-link" href="#about">Về mình <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <div class="hero-art">
-          <canvas id="three-scene" aria-label="Dấu hội thoại 3D chuyển thành ký hiệu code theo cuộn, có thể kéo để xoay"></canvas>
-          <canvas id="ascii-orbit" width="520" height="460" hidden aria-hidden="true"></canvas>
-          <span class="glyph-note mono" aria-hidden="true"><span>CONVERSATION</span><span>↔ CODE</span></span>
-        </div>
-        <div class="hero-margin mono"><span>WORDS → WORLDS</span><span class="hero-scroll-sign">↓</span></div>
-      </div>
-      <div class="hero-bottom">
-        <div class="hero-copy-stack">
-          <p class="hero-caption caption-teach"><strong>6+ năm giúp người học tìm thấy tiếng nói.</strong><br>IELTS, phát âm & giao tiếp — từ lớp học đến online.</p>
-          <p class="hero-caption caption-build"><strong>Từ vấn đề trong lớp học, đến lời giải bằng code.</strong><br>Mình xây những công cụ khiến việc học dễ tiếp cận hơn.</p>
-          <p class="hero-caption caption-connect"><strong>Một bài học hay. Một sản phẩm hữu ích.</strong><br>Đều bắt đầu từ việc hiểu người sẽ dùng nó.</p>
-        </div>
-        <a class="round-link" href="#work"><span>Xem 6 dự án<br>mình đã làm</span><b aria-hidden="true">↗</b></a>
-        <div class="hero-tools"><button class="scene-mode mono" type="button" id="scene-mode" aria-pressed="false">3D <span>⇄</span> ASCII</button><button class="replay-button mono" id="replay" type="button" data-js-only><span>↻</span> REPLAY</button></div>
-      </div>
-      <div class="hero-chapters mono" aria-hidden="true"><span class="chapter is-active">01 — THE TEACHER</span><span class="chapter">02 — THE DEVELOPER</span><span class="chapter">03 — THE CONNECTION</span><span class="chapter-hint">SCROLL TO EXPLORE <b>↓</b></span><i class="chapter-progress"></i></div>
-    </section>
-
-    <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>ENGLISH WITH PURPOSE</span><b>✳</b><span>CODE WITH CURIOSITY</span><b>✳</b><span>MADE BY PHÚ</span><b>✳</b><span>ENGLISH WITH PURPOSE</span><b>✳</b><span>CODE WITH CURIOSITY</span><b>✳</b><span>MADE BY PHÚ</span><b>✳</b></div></div>
-
-    <section class="about section-pad" id="about" aria-labelledby="about-title">
-      <div class="section-kicker mono"><span>01 / THE HUMAN</span><span>ĐẰNG SAU NHỮNG DÒNG CODE</span></div>
-      <div class="about-grid">
-        <h2 id="about-title">Two hats.<br>One curious<br><span class="serif-word">mind.</span><span class="asterisk" aria-hidden="true">✳</span></h2>
-        <div class="about-copy">
-          <span class="hello-tag">Xin chào, mình là Phú <span aria-hidden="true">↗</span></span>
-          <p>Một giáo viên tiếng Anh<br>thích <strong>biến ý tưởng thành<br>những thứ dùng được.</strong></p>
-          <p class="body-copy">Với hơn 6 năm giảng dạy IELTS, phát âm và tiếng Anh giao tiếp, mình hiểu một bài học tốt cần nhiều hơn kiến thức. Nó cần cách tiếp cận khiến người học muốn thử, muốn nói, muốn tiến bộ.</p>
-          <p class="body-copy">Còn với vai trò web developer, mình mang góc nhìn từ lớp học vào từng sản phẩm: làm cho việc học rõ ràng hơn, thú vị hơn và gần gũi hơn.</p>
-          <div class="identity-tags"><span>Teacher by heart</span><span>Developer by curiosity</span></div>
+        <div class="name-band" aria-hidden="true">
+          <div class="name-loop"><span>Phú Phùng <b>—</b></span><span>Phú Phùng <b>—</b></span><span>Phú Phùng <b>—</b></span></div>
         </div>
       </div>
     </section>
 
-    <section class="work section-pad" id="work" aria-labelledby="work-title">
-      <div class="section-kicker mono"><span>02 / SELECTED WORK</span><span>TỪ Ý TƯỞNG → SẢN PHẨM</span></div>
-      <div class="work-heading"><h2 id="work-title">Less talk.<br>More <span class="serif-word">making.</span></h2><p>Những sản phẩm mình xây dựng<br>ở giao điểm của giáo dục & công nghệ.<br><span class="mono">SIX PROJECTS. ONE CONNECTING THREAD.</span></p></div>
-      <div class="work-toolbar">
-        <div class="filters" role="group" aria-label="Lọc dự án" data-js-only>
-          <button class="is-active" type="button" data-filter="all" aria-pressed="true">Tất cả <span>06</span></button>
-          <button type="button" data-filter="learning" aria-pressed="false">Học tiếng Anh</button>
-          <button type="button" data-filter="speaking" aria-pressed="false">Luyện nói</button>
-          <button type="button" data-filter="teaching" aria-pressed="false">Cho giáo viên</button>
+    <section class="about wrap" id="about" tabindex="-1" aria-labelledby="about-title">
+      <div class="section-caption">Về mình</div>
+      <div class="about-body">
+        <h2 id="about-title" class="section-title" data-entrance data-ascii-text>From the classroom<br>to the web.</h2>
+        <div class="about-details" data-parallax="body">
+          <p data-ascii-text>Mình là Phú Phùng, giáo viên tiếng Anh với hơn 6 năm dạy IELTS, phát âm và giao tiếp, cả trực tiếp lẫn online.</p>
+          <p data-ascii-text>Mình cũng xây ứng dụng web cho những việc gặp hằng ngày trong lớp: ôn từ vựng, luyện nói và tổ chức hoạt động tương tác.</p>
         </div>
-        <span id="project-count" class="mono" role="status" aria-live="polite">06 PROJECTS</span>
-      </div>
-      <div class="gallery-pin"><div class="gallery-viewport" aria-label="Bộ sưu tập dự án"><div class="project-grid">
-        <article class="project" data-project="ielts-lab" data-category="learning">
-          <button class="project-visual blue-card" type="button" data-open="ielts-lab" aria-label="Xem chi tiết IELTS Lab" aria-haspopup="dialog"><span class="project-number mono">01 — IELTS LAB</span><div class="screen-frame"><div class="browser-bar"><i></i><i></i><i></i><span>IELTS Lab / vocabulary</span></div><img src="./assets/projects/ielts-lab.png" alt="Kho từ vựng IELTS Lab và các hoạt động ôn tập" width="1200" height="684" loading="lazy"></div><span class="project-open" aria-hidden="true">↗</span><span class="visual-caption mono">A LITTLE PRACTICE. A BIG DIFFERENCE.</span></button>
-          <div class="project-info"><div><h3>IELTS Lab</h3><p>Không gian luyện thi, từ vựng & kỹ năng IELTS.</p></div><span class="category-label">IELTS / EDTECH</span></div>
-        </article>
-        <article class="project" data-project="englab" data-category="learning speaking">
-          <button class="project-visual peach-card" type="button" data-open="englab" aria-label="Xem chi tiết EngLab" aria-haspopup="dialog"><span class="project-number mono">02 — ENGLAB</span><div class="screen-frame"><div class="browser-bar"><i></i><i></i><i></i><span>EngLab / everyday English</span></div><img src="./assets/projects/englab.png" alt="Trang giới thiệu EngLab, học giao tiếp cùng Quẹo" width="1280" height="720" loading="lazy"></div><span class="project-open" aria-hidden="true">↗</span><span class="visual-caption mono">SMALL STEPS. EVERY SINGLE DAY.</span></button>
-          <div class="project-info"><div><h3>EngLab</h3><p>Tiếng Anh giao tiếp, bắt đầu từ mỗi ngày.</p></div><span class="category-label">COMMUNICATION</span></div>
-        </article>
-        <article class="project" data-project="p101" data-category="speaking">
-          <button class="project-visual lilac-card" type="button" data-open="p101" aria-label="Xem chi tiết P101" aria-haspopup="dialog"><span class="project-number mono">03 — P101</span><div class="screen-frame"><div class="browser-bar"><i></i><i></i><i></i><span>P101 / pronunciation lab</span></div><img src="./assets/projects/p101.png" alt="Lộ trình học phát âm tiếng Anh Mỹ P101" width="1440" height="900" loading="lazy"></div><span class="project-open" aria-hidden="true">↗</span><span class="visual-caption mono">FIND YOUR SOUND. OWN YOUR VOICE.</span></button>
-          <div class="project-info"><div><h3>P101</h3><p>Phòng lab ngữ âm dành cho tiếng Anh Mỹ.</p></div><span class="category-label">PRONUNCIATION</span></div>
-        </article>
-        <article class="project" data-project="meowclass" data-category="learning">
-          <button class="project-visual butter-card" type="button" data-open="meowclass" aria-label="Xem chi tiết MeowClass" aria-haspopup="dialog"><span class="project-number mono">04 — MEOWCLASS</span><div class="screen-frame"><div class="browser-bar"><i></i><i></i><i></i><span>MeowClass / learn & play</span></div><img src="./assets/projects/meowclass.png" alt="Giao diện học tiếng Anh và TOEIC của MeowClass" width="1440" height="900" loading="lazy"></div><span class="project-open" aria-hidden="true">↗</span><span class="visual-caption mono">SERIOUS LEARNING. PLAYFUL SPIRIT.</span></button>
-          <div class="project-info"><div><h3>MeowClass</h3><p>Học tiếng Anh & luyện TOEIC theo nhịp của bạn.</p></div><span class="category-label">TOEIC / LMS</span></div>
-        </article>
-        <article class="project" data-project="english-gamfi" data-category="teaching">
-          <button class="project-visual pink-card" type="button" data-open="english-gamfi" aria-label="Xem chi tiết English Gamfi" aria-haspopup="dialog"><span class="project-number mono">05 — ENGLISH GAMFI</span><div class="screen-frame"><div class="browser-bar"><i></i><i></i><i></i><span>English Gamfi / classroom playground</span></div><img src="./assets/projects/english-gamfi.png" alt="Trang chủ English Gamfi với hoạt động từ vựng và công cụ lớp học" width="1265" height="712" loading="lazy"></div><span class="project-open" aria-hidden="true">↗</span><span class="visual-caption mono">WHEN THE CLASSROOM BECOMES A PLAYGROUND.</span></button>
-          <div class="project-info"><div><h3>English Gamfi</h3><p>Biến giờ học thành một cuộc chơi tương tác.</p></div><span class="category-label">CLASSROOM / GAMES</span></div>
-        </article>
-        <article class="project" data-project="speakloop" data-category="speaking">
-          <button class="project-visual mint-card" type="button" data-open="speakloop" aria-label="Xem chi tiết SpeakLoop" aria-haspopup="dialog"><span class="project-number mono">06 — SPEAKLOOP</span><div class="screen-frame"><div class="browser-bar"><i></i><i></i><i></i><span>SpeakLoop / practice makes progress</span></div><img src="./assets/projects/speakloop.png" alt="Trang luyện nói SpeakLoop với bài tập phát âm tương tác" width="1280" height="900" loading="lazy"></div><span class="project-open" aria-hidden="true">↗</span><span class="visual-caption mono">LISTEN. SPEAK. LOOP.</span></button>
-          <div class="project-info"><div><h3>SpeakLoop</h3><p>Luyện nói và nhận phản hồi ngay trên trình duyệt.</p></div><span class="category-label">SPEAKING / WEB APP</span></div>
-        </article>
-      </div></div><div class="gallery-controls" data-js-only><span class="gallery-step"><b id="gallery-current">01</b><span>/</span><span id="gallery-total">06</span></span><div class="gallery-tabs" aria-label="Chọn dự án"></div><div class="gallery-arrows"><button type="button" id="gallery-prev" aria-label="Dự án trước">←</button><button type="button" id="gallery-next" aria-label="Dự án tiếp theo">→</button></div></div><div class="gallery-progress" aria-hidden="true"><i></i></div></div>
-      <a class="github-note" href="https://github.com/phuphung330" target="_blank" rel="noopener noreferrer">Còn nhiều ý tưởng đang thành hình. <span>Xem GitHub của mình ↗</span></a>
-    </section>
-
-    <section class="expertise section-pad" id="expertise" aria-labelledby="expertise-title">
-      <div class="section-kicker mono"><span>03 / WHAT I BRING</span><span>TỪ LỚP HỌC ĐẾN TRÌNH DUYỆT</span></div>
-      <div class="expertise-head"><h2 id="expertise-title">Different skills.<br>Same <span class="serif-word">care.</span></h2><span class="giant-star" aria-hidden="true">✳</span></div>
-      <div class="skills-list">
-        <details open><summary><span class="mono">01</span><h3>English teaching</h3><span class="skill-summary">IELTS · Phát âm · Giao tiếp</span><b aria-hidden="true">+</b></summary><div class="skill-detail"><p>Từ mục tiêu IELTS đến sự tự tin trong giao tiếp, mình giúp người học hiểu rõ điều cần luyện và có cơ hội thực hành. Hơn 6 năm kinh nghiệm giảng dạy, bao gồm cả lớp học online.</p><div class="skill-tags"><span>IELTS</span><span>Pronunciation</span><span>Communication</span><span>Online classes</span></div></div></details>
-        <details><summary><span class="mono">02</span><h3>Web development</h3><span class="skill-summary">Ý tưởng · Giao diện · Trải nghiệm</span><b aria-hidden="true">+</b></summary><div class="skill-detail"><p>Mình xây dựng các ứng dụng web phục vụ việc học và giảng dạy: từ phòng lab phát âm, hệ thống luyện thi đến công cụ tương tác trong lớp. Chú trọng vào luồng sử dụng và những chi tiết nhỏ giúp sản phẩm dễ dùng hơn.</p><div class="skill-tags"><span>React / Next.js</span><span>TypeScript</span><span>Supabase</span><span>Interactive UI</span></div></div></details>
-        <details><summary><span class="mono">03</span><h3>Learning experiences</h3><span class="skill-summary">Nội dung · Thực hành · Phản hồi</span><b aria-hidden="true">+</b></summary><div class="skill-detail"><p>Kết hợp chuyên môn giảng dạy với công nghệ để thiết kế hoạt động học: ôn từ vựng, nghe và nói theo, trò chơi lớp học, theo dõi tiến độ. Bắt đầu từ nhu cầu thật, rồi tìm cách làm cho trải nghiệm tốt hơn.</p><div class="skill-tags"><span>EdTech</span><span>Gamification</span><span>Practice loops</span><span>Learning tools</span></div></div></details>
       </div>
     </section>
 
-    <section class="manifesto section-pad" aria-labelledby="manifesto-title"><span class="mono">A NOTE TO SELF, AND TO YOU</span><div class="manifesto-eyes" aria-hidden="true"><i><b></b></i><i><b></b></i></div><h2 id="manifesto-title"><span class="manifesto-line">Good learning</span><span class="manifesto-line">starts with a little</span><span class="manifesto-line"><span class="serif-word">curiosity.</span><span class="manifesto-mark" aria-hidden="true">↗</span></span></h2><p>Một câu hỏi hay. Một lần dám thử. Một ý tưởng được làm tới nơi.<br>Đó là tinh thần mình mang vào cả việc dạy và việc xây dựng sản phẩm.</p><span class="signature">Phú.</span></section>
-
-    <footer class="contact section-pad" id="contact">
-      <div class="section-kicker mono"><span>04 / LET'S CONNECT</span><span>MỘT CUỘC TRÒ CHUYỆN LÀ ĐỦ ĐỂ BẮT ĐẦU.</span></div>
-      <a class="contact-title" href="https://www.facebook.com/inf.medias" target="_blank" rel="noopener noreferrer">Got an idea?<br><span>Let's talk.</span><b aria-hidden="true">↗</b></a>
-      <div class="contact-bottom"><p>Học tiếng Anh, xây một website,<br>hay đơn giản là trao đổi một ý tưởng.</p><div class="social-links"><a href="https://www.facebook.com/inf.medias" target="_blank" rel="noopener noreferrer" aria-label="Facebook của Phú">FB ↗</a><a href="https://github.com/phuphung330" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div>
-      <div class="social-flaps"><a href="https://www.facebook.com/inf.medias" target="_blank" rel="noopener noreferrer" aria-label="Facebook của Phú"><span class="mono">LET'S HAVE A CONVERSATION</span><strong>FB</strong><b aria-hidden="true">↗</b><i></i><i></i></a><a href="https://github.com/phuphung330" target="_blank" rel="noopener noreferrer"><span class="mono">A FEW THINGS I'VE BUILT</span><strong>GitHub</strong><b aria-hidden="true">↗</b><i></i><i></i></a></div>
-      <div class="footer-meta mono"><span>© <span id="year">2026</span> PHÚ · MADE WITH CARE & CURIOSITY</span><button id="motion-toggle" type="button" aria-pressed="true" data-js-only>CHUYỂN ĐỘNG: BẬT</button><a href="#top">BACK TO TOP ↑</a></div>
-      <div class="credits">ASCII effects by <a href="https://github.com/quanhoangindex/ascii-reveal" target="_blank" rel="noopener noreferrer">Quan Hoang</a> · Creative inspiration: <a href="https://clipo.one/" target="_blank" rel="noopener noreferrer">Clipo</a></div>
-    </footer>
+    <section class="work wrap" id="work" tabindex="-1" aria-labelledby="work-title">
+      <div class="work-head">
+        <div><div class="section-caption">Dự án</div><h2 class="section-title" id="work-title" data-entrance data-ascii-text>Selected work.</h2></div>
+        <div class="work-toolbar" data-js-only>
+          <div class="filters" role="group" aria-label="Lọc dự án">
+            <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">Tất cả</button>
+            <button class="filter-btn" type="button" data-filter="learning" aria-pressed="false">Học tiếng Anh</button>
+            <button class="filter-btn" type="button" data-filter="speaking" aria-pressed="false">Luyện nói</button>
+            <button class="filter-btn" type="button" data-filter="teaching" aria-pressed="false">Cho giáo viên</button>
+          </div>
+          <p id="project-count" class="visually-hidden" role="status">Hiển thị 06 / 06 dự án</p>
+        </div>
+      </div>
+      <div class="project-index" id="project-index">
+        <article class="project-card" id="project-ielts-lab" data-project="ielts-lab" data-category="learning" tabindex="-1">
+          <a class="project-image" href="#project-ielts-lab" data-open="ielts-lab" aria-label="Xem chi tiết IELTS Lab">
+            <div class="screen-stage"><img src="./assets/projects/ielts-lab.png" alt="Kho từ vựng IELTS Lab với bảng điều khiển học từ và các hoạt động ôn tập" width="1200" height="684" decoding="async" loading="lazy"></div>
+          </a>
+          <div class="project-info">
+            <div><p class="project-category">IELTS / EdTech</p><h3><a href="#project-ielts-lab" data-open="ielts-lab">IELTS Lab</a></h3><p class="project-summary">Không gian luyện thi, học từ vựng SRS và thực hành kỹ năng IELTS.</p></div>
+            <a class="project-arrow" href="#project-ielts-lab" data-open="ielts-lab" aria-label="Mở IELTS Lab">↗</a>
+          </div>
+        </article>
+        <article class="project-card" id="project-englab" data-project="englab" data-category="learning speaking" tabindex="-1">
+          <a class="project-image" href="#project-englab" data-open="englab" aria-label="Xem chi tiết EngLab">
+            <div class="screen-stage"><img src="./assets/projects/englab.png" alt="Trang giới thiệu EngLab, ứng dụng học tiếng Anh giao tiếp cùng linh vật Quẹo" width="1280" height="720" decoding="async" loading="lazy"></div>
+          </a>
+          <div class="project-info">
+            <div><p class="project-category">Communication / Daily Practice</p><h3><a href="#project-englab" data-open="englab">EngLab</a></h3><p class="project-summary">Ứng dụng học tiếng Anh giao tiếp hằng ngày cho người mới cùng linh vật Quẹo.</p></div>
+            <a class="project-arrow" href="#project-englab" data-open="englab" aria-label="Mở EngLab">↗</a>
+          </div>
+        </article>
+        <article class="project-card" id="project-p101" data-project="p101" data-category="speaking" tabindex="-1">
+          <a class="project-image" href="#project-p101" data-open="p101" aria-label="Xem chi tiết P101">
+            <div class="screen-stage"><img src="./assets/projects/p101.png" alt="Bảng điều khiển lộ trình học phát âm tiếng Anh Mỹ của P101" width="1440" height="900" decoding="async" loading="lazy"></div>
+          </a>
+          <div class="project-info">
+            <div><p class="project-category">Pronunciation / American English</p><h3><a href="#project-p101" data-open="p101">P101</a></h3><p class="project-summary">Phòng lab ngữ âm tiếng Anh Mỹ với lộ trình từng âm rõ ràng trên trình duyệt.</p></div>
+            <a class="project-arrow" href="#project-p101" data-open="p101" aria-label="Mở P101">↗</a>
+          </div>
+        </article>
+        <article class="project-card" id="project-meowclass" data-project="meowclass" data-category="learning" tabindex="-1">
+          <a class="project-image" href="#project-meowclass" data-open="meowclass" aria-label="Xem chi tiết MeowClass">
+            <div class="screen-stage"><img src="./assets/projects/meowclass.png" alt="Giao diện học tiếng Anh và luyện TOEIC của MeowClass" width="1280" height="720" decoding="async" loading="lazy"></div>
+          </a>
+          <div class="project-info">
+            <div><p class="project-category">TOEIC / Learning Platform</p><h3><a href="#project-meowclass" data-open="meowclass">MeowClass</a></h3><p class="project-summary">Học tiếng Anh &amp; luyện TOEIC qua những buổi học ngắn với flashcard SRS.</p></div>
+            <a class="project-arrow" href="#project-meowclass" data-open="meowclass" aria-label="Mở MeowClass">↗</a>
+          </div>
+        </article>
+        <article class="project-card" id="project-english-gamfi" data-project="english-gamfi" data-category="teaching" tabindex="-1">
+          <a class="project-image" href="#project-english-gamfi" data-open="english-gamfi" aria-label="Xem chi tiết English Gamfi">
+            <div class="screen-stage"><img src="./assets/projects/english-gamfi.png" alt="Trang chủ English Gamfi với các hoạt động từ vựng và công cụ lớp học tương tác" width="1265" height="712" decoding="async" loading="lazy"></div>
+          </a>
+          <div class="project-info">
+            <div><p class="project-category">Classroom Tools / Gamification</p><h3><a href="#project-english-gamfi" data-open="english-gamfi">English Gamfi</a></h3><p class="project-summary">Bộ công cụ trò chơi và tương tác lớp học dành cho giáo viên tiếng Anh.</p></div>
+            <a class="project-arrow" href="#project-english-gamfi" data-open="english-gamfi" aria-label="Mở English Gamfi">↗</a>
+          </div>
+        </article>
+        <article class="project-card" id="project-speakloop" data-project="speakloop" data-category="speaking" tabindex="-1">
+          <a class="project-image" href="#project-speakloop" data-open="speakloop" aria-label="Xem chi tiết SpeakLoop">
+            <div class="screen-stage"><img src="./assets/projects/speakloop.png" alt="Trang luyện nói SpeakLoop với bài tập phát âm và phản hồi tương tác" width="1280" height="900" decoding="async" loading="lazy"></div>
+          </a>
+          <div class="project-info">
+            <div><p class="project-category">Speaking / Web App</p><h3><a href="#project-speakloop" data-open="speakloop">SpeakLoop</a></h3><p class="project-summary">Luyện nói theo câu mẫu và nhận phản hồi từng từ ngay trên trình duyệt.</p></div>
+            <a class="project-arrow" href="#project-speakloop" data-open="speakloop" aria-label="Mở SpeakLoop">↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
   </main>
 
-  <dialog id="project-dialog" aria-labelledby="dialog-title">
-    <div class="dialog-top"><span class="mono" id="dialog-index"></span><button type="button" id="dialog-close" aria-label="Đóng chi tiết dự án">Đóng <span>×</span></button></div>
-    <div class="dialog-image-tools"><button type="button" id="image-zoom" aria-pressed="false">Phóng to 1:1 ⤢</button><a id="image-original" href="./assets/projects/ielts-lab.png" target="_blank" rel="noopener noreferrer">Mở ảnh gốc ↗</a></div>
-    <div class="dialog-image-wrap"><img id="dialog-image" src="./assets/projects/ielts-lab.png" alt="" width="1280" height="900"></div>
-    <div class="dialog-content"><span class="mono" id="dialog-category"></span><h2 id="dialog-title"></h2><p id="dialog-description"></p><h3>Điểm nổi bật</h3><ul id="dialog-features"></ul><div id="dialog-tech" class="skill-tags"></div><a id="dialog-link" class="dialog-link" target="_blank" rel="noopener noreferrer">Khám phá sản phẩm ↗</a></div>
+  <footer class="contact" id="contact" tabindex="-1">
+    <div class="footer-curve" aria-hidden="true"></div>
+    <div class="wrap contact-inner">
+      <div class="section-caption">Liên hệ</div>
+      <h2 class="section-title" data-entrance data-ascii-text>Let’s talk.</h2>
+      <div class="contact-row">
+        <p data-ascii-text>Trao đổi về học tiếng Anh, dạy học hoặc xây một sản phẩm web.</p>
+        <div class="contact-links">
+          <a href="https://www.facebook.com/inf.medias" target="_blank" rel="noopener noreferrer">FB <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/phuphung330" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <span>© <span id="year">2026</span> Phú Phùng</span>
+        <button type="button" id="motion-toggle" data-js-only aria-pressed="true">Chuyển động: Bật</button>
+        <a href="#top">Lên đầu trang ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="site-menu" id="site-menu" data-lenis-prevent aria-labelledby="menu-title">
+    <div class="menu-panel">
+      <button type="button" class="menu-close" aria-label="Đóng menu" autofocus>
+        <i class="menu-icon menu-icon-close" aria-hidden="true"></i>
+      </button>
+      <h2 id="menu-title">Điều hướng</h2>
+      <nav class="menu-links" aria-labelledby="menu-title">
+        <a href="#top">Trang đầu</a>
+        <a href="#about">Về mình</a>
+        <a href="#work">Dự án</a>
+        <a href="#contact">Liên hệ</a>
+      </nav>
+    </div>
   </dialog>
-  <noscript><style>[data-js-only]{display:none!important}.project-visual{cursor:default}</style></noscript>
+
+  <dialog id="project-dialog" data-lenis-prevent aria-labelledby="dialog-title">
+    <div class="dialog-top">
+      <span class="mono" id="dialog-index">SELECTED WORK / 01</span>
+      <button type="button" id="dialog-close" class="dialog-close" aria-label="Đóng chi tiết dự án">
+        <span>Đóng</span> <b aria-hidden="true">×</b>
+      </button>
+    </div>
+    <div class="dialog-image-tools">
+      <div class="dialog-utility-group">
+        <button type="button" id="image-zoom" class="dialog-tool-btn" aria-pressed="false">Phóng to 1:1 ⤢</button>
+        <a id="image-original" class="dialog-tool-link" href="./assets/projects/ielts-lab.png" target="_blank" rel="noopener noreferrer">Mở ảnh gốc ↗</a>
+      </div>
+    </div>
+    <div class="dialog-image-wrap" id="dialog-image-wrap">
+      <img id="dialog-image" src="./assets/projects/ielts-lab.png" alt="" width="1200" height="684" decoding="async" loading="lazy">
+    </div>
+    <div class="dialog-content">
+      <span class="mono" id="dialog-category"></span>
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-description"></p>
+      <div class="dialog-story-grid">
+        <div>
+          <h3>Cách tiếp cận</h3>
+          <p id="dialog-approach"></p>
+        </div>
+        <div>
+          <h3>Điểm nổi bật</h3>
+          <ul id="dialog-features"></ul>
+        </div>
+      </div>
+      <div id="dialog-tech" class="skill-tags"></div>
+      <div class="dialog-footer-actions">
+        <a id="dialog-link" class="dialog-link" target="_blank" rel="noopener noreferrer" hidden>Mở sản phẩm live ↗</a>
+        <a id="dialog-raw-bottom" class="dialog-secondary-link" href="./assets/projects/ielts-lab.png" target="_blank" rel="noopener noreferrer">Xem ảnh gốc đầy đủ ↗</a>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>
