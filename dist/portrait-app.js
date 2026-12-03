@@ -1,11 +1,15 @@
-import { getProject } from './projects.js';
 import { createGallery } from './gallery.js';
-import { createProjectDialog } from './project-dialog.js';
 import { setupScrollMotion } from './scroll-motion.js';
 import { setupSiteMenu } from './site-menu.js';
 import { setupPortraitAscii } from './portrait-ascii.js';
+import { setupProjectCards } from './project-cards.js';
+import { setupPageTransitions } from './page-transition.js';
+import { setupRecentWork } from './recent-work.js';
+import { getProject } from './projects.js';
 
 const root = document.documentElement;
+const legacyProject = location.hash.startsWith('#project-') && getProject(location.hash.slice(9));
+if (legacyProject) location.replace(`./work/${legacyProject.id}/index.html`);
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const motionToggle = document.querySelector('#motion-toggle');
 let motionPreference;
@@ -15,10 +19,12 @@ const canAnimate = () => !reducedMotion.matches && motionPreference !== 'off';
 const scrollMotion = setupScrollMotion();
 const ascii = setupPortraitAscii(canAnimate);
 setupSiteMenu(scrollMotion);
-const gallery = createGallery({ onFilterChange: scrollMotion.invalidate });
-const projectDialog = createProjectDialog({ getProject, showProject: gallery.showProject });
-projectDialog.syncFromLocation({ initial: true });
+setupPageTransitions(canAnimate);
+createGallery();
+setupRecentWork(canAnimate);
 document.querySelector('#year').textContent = new Date().getFullYear();
+
+if (canAnimate()) setupProjectCards();
 
 const curtain = document.querySelector('.opening-curtain');
 const greeting = curtain.querySelector('.opening-word');
@@ -28,6 +34,7 @@ function finishOpening() {
   openingTimers.splice(0).forEach(clearTimeout);
   ascii.cancelOpening(greeting);
   delete root.dataset.opening;
+  delete root.dataset.openingMode;
   window.removeEventListener('keydown', skipOnKeyboard, true);
   curtain.removeEventListener('pointerdown', finishOpening);
   ascii.refresh();
@@ -43,7 +50,14 @@ function startOpening() {
     return;
   }
   root.dataset.opening = 'greeting';
-  const words = [['English Teacher', 440], ['Web Developer', 880], ['6+ năm giảng dạy', 1320]];
+  if (root.dataset.openingMode === 'home') {
+    openingTimers.push(setTimeout(() => { root.dataset.opening = 'lifting'; }, 230));
+    openingTimers.push(setTimeout(finishOpening, 1060));
+    window.addEventListener('keydown', skipOnKeyboard, true);
+    curtain.addEventListener('pointerdown', finishOpening, { once: true });
+    return;
+  }
+  const words = [['English Teacher', 430], ['Web Developer', 910], ['6+ năm giảng dạy', 1390]];
   for (const [word, delay] of words) {
     openingTimers.push(setTimeout(() => {
       ascii.cancelOpening(greeting);
@@ -51,8 +65,8 @@ function startOpening() {
       ascii.scanOpening(greeting);
     }, delay));
   }
-  openingTimers.push(setTimeout(() => { root.dataset.opening = 'lifting'; }, 1770));
-  openingTimers.push(setTimeout(finishOpening, 2700));
+  openingTimers.push(setTimeout(() => { root.dataset.opening = 'lifting'; }, 1940));
+  openingTimers.push(setTimeout(finishOpening, 2770));
   window.addEventListener('keydown', skipOnKeyboard, true);
   curtain.addEventListener('pointerdown', finishOpening, { once: true });
 }

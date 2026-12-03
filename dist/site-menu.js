@@ -1,9 +1,14 @@
-export function setupSiteMenu({ cancelScroll }) {
+export function setupSiteMenu({ cancelScroll = () => {} } = {}) {
   const trigger = document.querySelector('#menu-trigger');
+  const header = document.querySelector('.site-header');
   const dialog = document.querySelector('#site-menu');
   const panel = dialog.querySelector('.menu-panel');
   const closeButton = dialog.querySelector('.menu-close');
   let intent = 0;
+  const visibility = new IntersectionObserver(([entry]) => {
+    trigger.classList.toggle('is-past-header', !entry.isIntersecting && entry.boundingClientRect.bottom <= 0);
+  });
+  visibility.observe(header);
 
   function open() {
     intent++;
@@ -51,7 +56,7 @@ export function setupSiteMenu({ cancelScroll }) {
       return;
     }
     const link = event.target.closest('.menu-links a');
-    if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (!link || !link.getAttribute('href').startsWith('#') || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     close(link.hash);
   });

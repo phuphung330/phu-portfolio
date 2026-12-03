@@ -6,10 +6,9 @@ const codeGlyphs = { ...presets.terminal, cursor: undefined, accentGlyphs: true 
 export function setupPortraitAscii(canAnimate) {
   const root = document.documentElement;
   const developer = document.querySelector('#hero-developer');
-  const experience = document.querySelector('#hero-experience');
   const roleEffect = { kind: 'hero', preset: codeGlyphs, origin: 'center', speed: 1.45, allowTranslation: true };
   const headings = [...document.querySelectorAll('[data-ascii-text], .project-info > div')];
-  const images = [...document.querySelectorAll('.project-card .screen-stage')];
+  const images = [...document.querySelectorAll('.project-card .screen-stage, .case-mockup')];
   const reveals = createReveals(canAnimate);
   const finished = new WeakSet();
   const queuedImages = new Set();
@@ -19,7 +18,8 @@ export function setupPortraitAscii(canAnimate) {
   let pulseTimer = 0;
 
   function pageReady() {
-    return enabled && !document.hidden && !root.hasAttribute('data-opening') && !document.querySelector('dialog[open]');
+    return enabled && !document.hidden && !root.hasAttribute('data-opening') &&
+      !root.hasAttribute('data-case-entering') && !document.querySelector('dialog[open]');
   }
 
   async function playOnce(target, options, observer) {
@@ -35,6 +35,7 @@ export function setupPortraitAscii(canAnimate) {
     if (!pageReady()) return;
     for (const entry of entries) {
       if (entry.isIntersecting && entry.intersectionRatio >= .28) {
+        entry.target.closest('[data-about-effect]')?.classList.add('is-in-view');
         playOnce(entry.target, { preset: 'decode', origin: 'top-left' }, textObserver);
       }
     }
@@ -72,7 +73,6 @@ export function setupPortraitAscii(canAnimate) {
       pulseTimer = 0;
       if (!visibleRole || !pageReady()) return;
       reveals.play(developer, roleEffect);
-      playOnce(experience, { ...roleEffect, preset: 'decode' }, textObserver);
       schedulePulse();
     }, 1000);
   }
@@ -107,7 +107,7 @@ export function setupPortraitAscii(canAnimate) {
     if (enabled === value) return;
     enabled = value;
     if (enabled) {
-      roleObserver.observe(developer);
+      if (developer) roleObserver.observe(developer);
       refresh();
     } else {
       textObserver.disconnect();
@@ -122,6 +122,7 @@ export function setupPortraitAscii(canAnimate) {
     if (document.hidden) pause();
     else refresh();
   });
+  document.addEventListener('case:ready', refresh);
   for (const dialog of document.querySelectorAll('dialog')) {
     dialog.addEventListener('toggle', () => {
       if (dialog.open) pause();

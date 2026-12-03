@@ -11,10 +11,10 @@ export function setupScrollMotion() {
   const loop = document.querySelector('.name-loop');
   const footer = document.querySelector('#contact');
   const footerCurve = footer.querySelector('.footer-curve');
-  const layers = [...document.querySelectorAll('[data-entrance], [data-parallax], .project-card, .contact-row')]
+  const layers = [...document.querySelectorAll('main [data-entrance], [data-parallax], .project-card')]
     .map(element => ({
       element,
-      amount: element.matches('.project-card') ? 34 : element.matches('[data-parallax], .contact-row') ? 39 : 57,
+      amount: element.matches('.project-card') ? 34 : element.matches('[data-parallax]') ? 39 : 57,
       top: 0,
       offset: 0
     }));
@@ -84,6 +84,7 @@ export function setupScrollMotion() {
     const progress = clamp((viewport - (footerStart - smoothY)) / revealDistance, 0, 1);
     const curve = .09 + .91 * (1 - progress) ** 1.55;
     footerCurve.style.setProperty('--curve-scale', curve.toFixed(3));
+    footer.style.setProperty('--footer-cover', ((1 - progress) ** 2).toFixed(3));
   }
 
   function tick(now) {
@@ -152,6 +153,7 @@ export function setupScrollMotion() {
     raf = lastTime = 0;
     for (const element of [portrait, band, loop]) element.style.removeProperty('translate');
     footerCurve.style.removeProperty('--curve-scale');
+    footer.style.removeProperty('--footer-cover');
     for (const layer of layers) {
       layer.offset = 0;
       layer.element.style.removeProperty('translate');

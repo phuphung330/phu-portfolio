@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi" data-project="speakloop">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Luyện nói theo câu mẫu và nhận phản hồi từng từ ngay trên trình duyệt.">
+  <title>SpeakLoop | Phú Phùng</title>
+  <script src="../../theme.js"></script>
+  <script src="../../scrollbar.js"></script>
+  <script src="../../case-entry.js"></script>
+  <script type="module" src="../../subpage.js"></script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../portrait.css">
+  <link rel="stylesheet" href="../../case.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap">
+</head>
+<body class="subpage case-page">
+  <div class="case-curtain route-surface" aria-hidden="true"><span class="route-word project-wordmark"><span aria-hidden="true">Speak</span><span aria-hidden="true">Loop</span></span></div>
+    <header class="site-header">
+    <a class="wordmark" href="../../" aria-label="Phú Phùng, về đầu trang">Phú Phùng<span>.</span></a>
+    <nav class="site-nav" aria-label="Điều hướng chính">
+      <a href="../../about/index.html">Về mình</a>
+      <a href="../../work/index.html">Dự án</a>
+      <a href="../../contact/index.html">Liên hệ</a>
+    </nav>
+  </header>
+  <button class="menu-trigger" id="menu-trigger" type="button" data-js-only aria-label="Mở menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="site-menu">
+    <span aria-hidden="true">Menu</span><i class="menu-icon" aria-hidden="true"></i>
+  </button>
+
+  <button class="theme-trigger" id="theme-trigger" type="button" aria-label="Chế độ tối" aria-pressed="false"><span aria-hidden="true">◐</span></button>
+
+
+  <main>
+    <section class="case-lead"><div class="wrap case-intro">
+      <a class="case-back" href="../../#main-content">← Về trang chủ</a>
+      <p class="section-caption">Speaking / Web App</p>
+      <h1 class="project-wordmark" aria-label="SpeakLoop"><span aria-hidden="true">Speak</span><span aria-hidden="true">Loop</span></h1>
+      <p class="case-summary">Luyện nói theo câu mẫu và nhận phản hồi từng từ ngay trên trình duyệt.</p>
+      <div class="case-actions"><a href="../../assets/projects/speakloop.png" target="_blank" rel="noopener noreferrer">Mở ảnh gốc ↗</a></div>
+      <figure class="case-mockup">
+        <div class="case-window"><span aria-hidden="true"></span>SpeakLoop</div>
+        <img src="../../assets/projects/speakloop.png" alt="Trang luyện nói SpeakLoop với bài tập phát âm và phản hồi tương tác" width="1280" height="900" fetchpriority="high">
+      </figure>
+    </div></section>
+    <div class="wrap case-story">
+      <section><h2 data-ascii-text>Dự án là gì?</h2><p>Ứng dụng luyện nói ngay trên trình duyệt. Người học nghe câu mẫu, đọc lại và nhận phản hồi theo từng từ để biết phần nào cần thực hành thêm.</p></section>
+      <section><h2 data-ascii-text>Cách tiếp cận</h2><p>Tận dụng Web Speech API và Web Audio API để tạo vòng lặp nghe → nói → xem lại trực tiếp mà không cần cài đặt thêm ứng dụng.</p></section>
+      <section><h2 data-ascii-text>Tính năng chính</h2><ul><li>Nhận diện giọng nói và theo dõi tiến trình đọc theo từng từ.</li><li>Bài tập phát âm IPA, hướng dẫn khẩu hình và nghe câu mẫu.</li><li>Xem lại lượt luyện tập, danh sách từ cần ôn và tiến độ cá nhân.</li></ul></section>
+      <section><h2 data-ascii-text>Công nghệ</h2><ul class="case-tech"><li>Next.js</li><li>TypeScript</li><li>Web Speech API</li><li>Web Audio API</li></ul></section>
+    </div>
+  </main>
+  <footer class="case-footer"><div class="wrap">
+    <a href="../ielts-lab/index.html"><span>Dự án tiếp theo</span><strong>IELTS Lab ↗</strong></a>
+    <a href="../index.html">Tất cả dự án</a>
+  </div></footer>
+  <dialog class="site-menu" id="site-menu" data-lenis-prevent aria-labelledby="menu-title">
+    <div class="menu-panel">
+      <button type="button" class="menu-close" aria-label="Đóng menu" autofocus>
+        <i class="menu-icon menu-icon-close" aria-hidden="true"></i>
+      </button>
+      <h2 id="menu-title">Điều hướng</h2>
+      <nav class="menu-links" aria-labelledby="menu-title">
+        <a href="../../">Trang đầu</a>
+        <a href="../../about/index.html">Về mình</a>
+        <a href="../../work/index.html">Dự án</a>
+        <a href="../../contact/index.html">Liên hệ</a>
+      </nav>
+    </div>
+  </dialog>
+</body>
+</html>

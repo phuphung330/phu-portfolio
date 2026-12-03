@@ -3,6 +3,7 @@ import path from 'node:path';
 
 const root = path.resolve('dist');
 const html = await readFile(path.join(root, 'index.html'), 'utf8');
+const work = await readFile(path.join(root, 'work', 'index.html'), 'utf8');
 
 const references = [...html.matchAll(/(?:src|href)="(\.\/[^"#]+)"/g)].map(match => match[1]);
 for (const reference of references) {
@@ -13,8 +14,12 @@ const projectIds = ['ielts-lab', 'englab', 'p101', 'meowclass', 'english-gamfi',
 for (const id of projectIds) {
   const file = await stat(path.join(root, 'assets/projects', `${id}.png`));
   if (file.size < 1000) throw new Error(`Invalid project capture: ${id}`);
-  if (!html.includes(`id="project-${id}"`)) {
+  if (!work.includes(`id="project-${id}"`)) {
     throw new Error(`Missing project article landmark: project-${id}`);
+  }
+  const detail = await readFile(path.join(root, 'work', id, 'index.html'), 'utf8');
+  if (!detail.includes('class="case-mockup"') || !detail.includes('class="wrap case-story"')) {
+    throw new Error(`Incomplete project page: ${id}`);
   }
 }
 
